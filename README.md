@@ -138,7 +138,7 @@ python app/main.py                  # run from source (after: pip install -r req
 
 ## ⚠️ Disclaimer
 
-A drafting aid, not professional advice. A qualified CA / auditor must check every form and run MCA's own validation before filing. No warranty. Read [DISCLAIMER.md](DISCLAIMER.md).
+A drafting aid, not professional advice. A qualified CS,CA / auditors must check every form and run MCA's own validation before filing. No warranty. Read [DISCLAIMER.md](DISCLAIMER.md).
 
 <div align="center">
 
