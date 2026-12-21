@@ -1,0 +1,108 @@
+<div align="center">
+
+# ◢ AOC-4 WORKBENCH ◣
+
+### Prepare MCA **AOC-4 · e-Auditor · e-Director** workbooks — faster, safer, with a human always in control.
+
+![version](https://img.shields.io/badge/version-1.2.2-00E5FF?style=for-the-badge&labelColor=0B1020)
+![platform](https://img.shields.io/badge/platform-Windows-7C4DFF?style=for-the-badge&labelColor=0B1020)
+![licence](https://img.shields.io/badge/licence-AGPL--3.0-FF2E88?style=for-the-badge&labelColor=0B1020)
+![status](https://img.shields.io/badge/status-beta-FFD479?style=for-the-badge&labelColor=0B1020)
+
+**Never submits anything to MCA. Never uploads your data. Never silently changes a number.**
+
+By **Savan Kumar Patel** · [savanpatel5102006@gmail.com](mailto:savanpatel5102006@gmail.com)
+
+</div>
+
+---
+
+## ⚡ What it does
+
+Drop in the client's financial statements, auditor's report, Board's report, consents and MCA master data. AOC-4 Workbench reads them (OCR only when a page is a scan), proposes what goes in each cell of the **original MCA Excel templates**, checks everything against everything, and hands you finished workbooks plus reports. You review, accept or reject every proposal.
+
+| | |
+|---|---|
+| 🧠 **Reads anything** | PDF, Word, Excel, photos and scans. Statements are matched by what each row *says*, not by sheet name or cell position. |
+| 🔍 **Cross-checks** | Balance-sheet arithmetic, trial-balance reconciliation, opening/closing carry-forward, prior-year comparatives, auditor-report vs form, name/CIN/date mismatches. |
+| ✍️ **Fixes OCR carefully** | Shows *original → suggestion + confidence*. Words with digits are never touched. |
+| 🛡️ **Protects the template** | Patches the MCA workbook at file level so form controls, dropdowns, protection and formulas survive. Verifies the output cell by cell. |
+| 🚦 **Blocks bad filings** | Unresolved critical issues make the output `DRAFT_…`. Approvals are recorded with a name and note. |
+| 🖥️ **Graphical** | Five big buttons: **Process → Review → Validate → Fill → Download**. Live green / amber / red activity log. |
+| 🧯 **Crash-proof** | OCR runs in a separate helper; big files show an estimated time instead of killing the app. |
+
+```mermaid
+flowchart LR
+    A[Upload files] --> B[1 Process<br/>read + OCR if needed]
+    B --> C[2 Review<br/>accept / reject]
+    C --> D[3 Validate<br/>issues + approvals]
+    D --> E[4 Fill<br/>original MCA templates]
+    E --> F[5 Download<br/>forms + reports + ZIP]
+```
+
+## 🚀 Install (Windows 10 / 11)
+
+1. Click **Code → Download ZIP** (or download the ZIP from [Releases](https://github.com/savanpatel5102006-spec/AOC4-Workbench/releases)) and **Extract All**.
+2. Double-click **`1 Setup (run once)`** — needs internet once. If you have no Python or Anaconda it installs its own, for your user only.
+3. Double-click **`2 Start AOC-4 Workbench`**.
+
+Full walkthrough: [docs/USER_GUIDE.txt](docs/USER_GUIDE.txt). Nothing leaves your computer.
+
+## 🤝 Use it, modify it, help build it
+
+This is open source under the **GNU AGPL-3.0** ([why AGPL](#-licence)). You may use it for free, study the code, change it, and share your changes under the same licence.
+
+**Ways to help — all welcome, no coding needed for most:**
+
+- 🐞 **Report a problem** — [open an issue](https://github.com/savanpatel5102006-spec/AOC4-Workbench/issues/new/choose). Describe what you uploaded *(never attach real client data — see below)* and what the Activity box said.
+- 🧪 **Test on real layouts** — different companies lay out statements differently. Tell us where the reader got confused (with anonymised figures).
+- 💡 **Suggest a feature** — see the roadmap below and vote with 👍.
+- 🔧 **Send code** — fork → branch → change → run the tests → pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- 📖 **Improve the docs** — plain-language guides help non-programmers most.
+
+```bash
+git clone https://github.com/savanpatel5102006-spec/AOC4-Workbench.git
+cd AOC4-Workbench
+python tests/test_layouts.py        # layout-agnostic statement reader
+python tests/test_ocr_safety.py     # OCR helper survives kills / huge images
+python app/main.py                  # run from source (after: pip install -r requirements.txt)
+```
+
+> ⚠️ **Never post real client data, CINs, PANs, DINs or MCA templates filled with real data in issues or pull requests.** Anonymise first.
+
+## 🗺️ Roadmap (help wanted)
+
+- [ ] Note-level AOC-4 fields: borrowings / receivables break-ups, gross block & depreciation, share capital section IV, FEMA rows
+- [ ] "Figures are in thousands/lakhs" — confirmed conversion option
+- [ ] Read notes to the accounts and cross-check them with the balance sheet
+- [ ] AOC-2 and other MCA forms
+- [ ] Windows installer (.exe) and automatic updates
+- [ ] Independent code review and wider real-world testing
+- [ ] Marathi / Hindi interface
+
+## 🧱 Project layout
+
+| Path | What it is |
+|---|---|
+| `app/main.py` | The window (Tkinter) |
+| `app/job.py` | One client job: files → proposals → findings → filled forms → reports |
+| `app/statements.py` | Layout-agnostic balance sheet / P&L reader |
+| `app/extract.py` | Maps documents to template cells, proposals |
+| `app/checks.py` | Cross-checks and reconciliations |
+| `app/filler.py` | Safe XML-level template filler + verifier |
+| `app/reader.py`, `app/ocrworker.py` | PDF/Word/Excel/image reading, OCR in a helper process |
+| `app/spelling.py` | OCR-mistake suggestions |
+
+## ⚖️ Licence
+
+**GNU Affero General Public License v3.0** — see [LICENSE](LICENSE). The app uses [PyMuPDF](https://pymupdf.readthedocs.io), which is AGPL-3.0, so this project is AGPL-3.0 too. Third-party components keep their own licences — see [NOTICE](NOTICE).
+
+## ⚠️ Disclaimer
+
+A drafting aid, not professional advice. A qualified CA / auditor must check every form and run MCA's own validation before filing. No warranty. Read [DISCLAIMER.md](DISCLAIMER.md).
+
+<div align="center">
+
+**◢ Built by [Savan Kumar Patel](mailto:savanpatel5102006@gmail.com) ◣**
+
+</div>

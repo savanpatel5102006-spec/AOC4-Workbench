@@ -1,0 +1,8 @@
+AOC-4 Workbench
+Copyright (C) 2026 Savan Kumar Patel <savanpatel5102006@gmail.com>
+Licensed under the GNU Affero General Public License v3.0 (see LICENSE).
+
+Third-party components (installed by Setup, not included in this repository):
+  PyMuPDF (AGPL-3.0 / commercial), RapidOCR (Apache-2.0), onnxruntime (MIT), openpyxl (MIT),
+  python-docx (MIT), Pillow (HPND), pyspellchecker (MIT).
+Each keeps its own licence. MCA form templates are the property of MCA and are not distributed here.

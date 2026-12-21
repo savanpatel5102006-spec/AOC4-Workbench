@@ -1,0 +1,58 @@
+AOC-4 WORKBENCH 1.0.0
+=====================
+
+SETTING UP (once per computer, about 5 minutes)
+  1. Right-click the ZIP and choose "Extract All". Put the folder somewhere simple, like C:\AOC4_Workbench
+     Do not run it from inside the ZIP.
+  2. Double-click  "1 Setup (run once)".  It needs the internet this one time.
+     Nothing needs to be installed first: if the computer has no Python or Anaconda, Setup installs its own (about 25 MB, for this user only).
+     If Windows says "Windows protected your PC", click More info, then Run anyway.
+  3. Wait for SETUP COMPLETE.
+
+USING IT (every client)
+  Double-click  "2 Start AOC-4 Workbench".  Then:
+
+  UPLOAD    Put each file in its box:
+              MCA forms         the Excel templates downloaded from MCA
+              Client financials Excel financials in rupees (best), plus the signed PDF
+              MCA master data   the company's master data, if you have it
+              Reports           auditor's report, Board's report, notice, consents, lists
+  1 PROCESS Click once. Scanned files take a few minutes. Watch the Activity box.
+              Green = done, Amber = please look, Red = problem.
+  2 REVIEW  Click a row. Left side is what the form says now, right side is what is proposed.
+              Click Accept or Reject. You can edit the right side before accepting.
+              If you change a previous-year figure, type the reason. The app puts it in MCA's reason column.
+              The OCR corrections tab lists likely scanning mistakes. Fix those BEFORE accepting the text.
+  3 VALIDATE Shows everything that is wrong or unsettled. Red rows block final files.
+              When the CA or auditor has dealt with a red row, click Record approval
+              and type their name and what was decided. It is written into the report.
+  4 FILL    Makes the completed workbooks. If anything red is still open,
+              the files are named DRAFT_ and must not be filed.
+  5 DOWNLOAD Save single files or one ZIP.
+
+BEFORE FILING
+  - Open each completed form in Excel. Check the totals and read the long text boxes.
+  - Run MCA's own pre-scrutiny / validation. This app does not submit anything.
+
+WHERE THINGS ARE KEPT
+  The Jobs folder next to this file. One folder per client run, containing
+  untouched copies of everything uploaded and every version of the output.
+  Nothing is uploaded to the internet. Reading and OCR happen on your computer.
+
+WHAT IT DOES NOT DO
+  - It does not decide professional questions: revenue classification, Yes/No answers,
+    CARO, qualifications, related parties, activity codes. It flags or leaves them for you.
+  - It does not take figures from statements printed in thousands or lakhs.
+  - It cannot tell whether a document is signed.
+  - Text under a rubber stamp may be lost by OCR. Compare long text with the signed copy.
+  - It fills the main mapped fields. Anything else: Review > Add a value by hand.
+  - Review decisions are kept while the app is open. Fill before you close it.
+
+IF SOMETHING GOES WRONG
+  Take a photo of the screen, including the Activity box, and send it to Claude
+  along with what you clicked.
+
+AUTHOR
+  AOC-4 Workbench by Savan Kumar Patel  -  savanpatel5102006@gmail.com
+  Name and email also appear in the window and on the report files.
+  The MCA forms themselves are not marked, so they stay exactly as MCA requires.

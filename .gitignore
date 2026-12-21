@@ -1,0 +1,6 @@
+Jobs/
+lib/
+python_path.txt
+__pycache__/
+*.pyc
+*.zip

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AOC-4 Workbench — by Savan Kumar Patel</title>
+<meta name="description" content="Free, open-source Windows app that prepares MCA AOC-4, e-Auditor and e-Director workbooks for human review.">
+<style>
+:root{--bg:#070B16;--c1:#00E5FF;--c2:#7C4DFF;--c3:#FF2E88;--tx:#DDE6F7;--mut:#8896B3}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(60vw 40vw at 85% -10%,#7C4DFF33,transparent),radial-gradient(50vw 40vw at -10% 30%,#00E5FF22,transparent),
+ linear-gradient(#ffffff08 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/48px 48px}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(#0000 0 3px,#00000022 3px 4px)}
+a{color:var(--c1);text-decoration:none}a:hover{text-shadow:0 0 12px var(--c1)}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font:600 13px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+nav span{color:var(--c1)}nav div a{margin-left:22px;color:var(--mut)}
+.hero{padding:70px 0 40px;text-align:center}
+.tag{display:inline-block;border:1px solid var(--c1);color:var(--c1);padding:5px 14px;border-radius:99px;font:12px ui-monospace,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 0 18px #00E5FF44 inset}
+h1{font-size:clamp(40px,8vw,88px);line-height:1.02;margin:22px 0 10px;letter-spacing:-.02em;font-weight:800;
+ background:linear-gradient(100deg,#fff 10%,var(--c1) 45%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px #00E5FF55)}
+.sub{max-width:720px;margin:auto;color:var(--mut);font-size:19px}
+.cta{margin:34px 0 12px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{padding:14px 26px;border-radius:10px;font-weight:700;border:1px solid var(--c1);color:var(--c1);transition:.25s;background:#00E5FF10}
+.btn:hover{background:var(--c1);color:#001018;box-shadow:0 0 30px var(--c1)}
+.btn.p{background:linear-gradient(100deg,var(--c2),var(--c3));border:0;color:#fff}.btn.p:hover{box-shadow:0 0 34px var(--c3);color:#fff}
+.safe{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px;font:13px ui-monospace,Consolas,monospace;color:var(--mut)}
+.safe b{color:#3DDC84;font-weight:600}
+.term{margin:46px auto 0;max-width:760px;text-align:left;background:#0A1226ee;border:1px solid #1d2c52;border-radius:12px;box-shadow:0 0 60px #7C4DFF30;font:14px/1.7 ui-monospace,Consolas,monospace;overflow:hidden}
+.term i{display:block;padding:9px 14px;background:#0f1b38;color:var(--mut);font-style:normal;font-size:12px}
+.term p{padding:2px 18px}.term p:first-of-type{padding-top:14px}.term p:last-child{padding-bottom:16px}
+.g{color:#3DDC84}.a{color:#FFBF00}.r{color:#FF5C5C}.d{color:var(--mut)}
+.cur{display:inline-block;width:8px;height:15px;background:var(--c1);vertical-align:-2px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+section{padding:70px 0}
+h2{font-size:34px;margin-bottom:8px}h2 small{display:block;font:12px ui-monospace,Consolas,monospace;letter-spacing:.25em;color:var(--c3);text-transform:uppercase;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.card{padding:22px;border-radius:14px;background:linear-gradient(160deg,#101a36cc,#0a1226cc);border:1px solid #1d2c52;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:var(--c1);box-shadow:0 10px 40px #00E5FF22}
+.card em{font-style:normal;font-size:28px}.card h3{margin:8px 0 4px;font-size:18px}.card p{color:var(--mut);font-size:15px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.step{flex:1;min-width:150px;text-align:center;padding:18px 10px;border:1px solid #1d2c52;border-radius:12px;background:#0b1430;position:relative}
+.step b{display:block;font:700 12px ui-monospace,Consolas,monospace;color:var(--c1);letter-spacing:.2em}.step span{font-size:20px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:760px){.two{grid-template-columns:1fr}nav div{display:none}}
+pre{background:#050913;border:1px solid #1d2c52;border-radius:10px;padding:16px;overflow:auto;font:13.5px/1.6 ui-monospace,Consolas,monospace;color:#bfe9ff}
+ul.l{list-style:none;padding:0}ul.l li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed #1d2c52}ul.l li:before{content:"◆";position:absolute;left:4px;color:var(--c3)}
+.me{margin-top:20px;display:flex;gap:22px;align-items:center;padding:26px;border-radius:16px;border:1px solid #2b3d70;background:linear-gradient(120deg,#7C4DFF22,#00E5FF11)}
+.av{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font:800 30px ui-monospace,Consolas,monospace;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c3));box-shadow:0 0 30px var(--c3)}
+.warn{margin-top:24px;padding:16px 20px;border-left:3px solid #FFBF00;background:#FFBF0010;color:#ffe3a0;font-size:14.5px;border-radius:0 10px 10px 0}
+footer{padding:40px 0 60px;text-align:center;color:var(--mut);font:13px ui-monospace,Consolas,monospace;border-top:1px solid #1d2c52}
+.rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.on{opacity:1;transform:none}
+</style></head><body>
+<div class="wrap">
+<nav><span>◢ AOC-4 WORKBENCH</span><div><a href="#features">Features</a><a href="#install">Install</a><a href="#contribute">Contribute</a><a href="#author">Author</a></div></nav>
+<header class="hero">
+ <span class="tag">Open source · Windows · Beta</span>
+ <h1>AOC-4<br>WORKBENCH</h1>
+ <p class="sub">Prepare MCA <b>AOC-4, e-Auditor and e-Director</b> workbooks from financials, reports and scans — checked, cross-referenced, and always approved by a human.</p>
+ <div class="cta"><a class="btn p" href="https://github.com/savanpatel5102006-spec/AOC4-Workbench/releases">⬇ Download</a><a class="btn" href="https://github.com/savanpatel5102006-spec/AOC4-Workbench">★ View on GitHub</a></div>
+ <div class="safe"><span><b>✔</b> never submits to MCA</span><span><b>✔</b> runs offline</span><span><b>✔</b> never silently changes a number</span></div>
+ <div class="term"><i>● ● ●  &nbsp;activity</i>
+  <p class="g">OK&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AOC-4 template recognised · e-Auditor · e-Director</p>
+  <p class="d">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OCR page 3 of 6 - about 1 min left</p>
+  <p class="a">WARNING Previous-year inventories differ from opening stock</p>
+  <p class="r">ERROR&nbsp;&nbsp;&nbsp;Balance sheet does not balance (2 lines) — nothing used</p>
+  <p class="g">OK&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;46 cells read back correctly <span class="cur"></span></p></div>
+</header>
+
+<section id="features" class="rv"><h2><small>// capabilities</small>Built for accuracy first</h2>
+<div class="grid">
+<div class="card"><em>🧠</em><h3>Reads any layout</h3><p>Finds the balance sheet and P&amp;L by what each row says, in Excel, PDF, Word or scans — any sheet names, any column order.</p></div>
+<div class="card"><em>🔍</em><h3>Cross-checks everything</h3><p>Arithmetic, trial balance, opening vs closing, prior-year comparatives, auditor's report vs form, name/CIN/date mismatches.</p></div>
+<div class="card"><em>✍️</em><h3>Careful OCR</h3><p>Shows original → suggestion + confidence. Numbers, names, dates and DINs are never auto-changed.</p></div>
+<div class="card"><em>🛡️</em><h3>Template-safe</h3><p>Patches the original MCA workbook at file level — controls, dropdowns, protection and formulas survive, and the result is verified.</p></div>
+<div class="card"><em>🚦</em><h3>Blocks risky filings</h3><p>Open critical issues make a DRAFT_ file. Approvals are logged with who and why.</p></div>
+<div class="card"><em>🧯</em><h3>Crash-proof</h3><p>OCR runs in a helper process with size limits and time estimates — no more killed kernels.</p></div>
+</div></section>
+
+<section class="rv"><h2><small>// workflow</small>Five clicks</h2>
+<div class="steps"><div class="step"><b>01</b><span>Process</span></div><div class="step"><b>02</b><span>Review</span></div><div class="step"><b>03</b><span>Validate</span></div><div class="step"><b>04</b><span>Fill</span></div><div class="step"><b>05</b><span>Download</span></div></div></section>
+
+<section id="install" class="rv"><h2><small>// install</small>Up and running in minutes</h2>
+<div class="two"><div><ul class="l"><li>Download the ZIP from <a href="https://github.com/savanpatel5102006-spec/AOC4-Workbench/releases">Releases</a> and <b>Extract All</b></li><li>Double-click <b>1 Setup (run once)</b> — installs Python for you if needed</li><li>Double-click <b>2 Start AOC-4 Workbench</b></li></ul></div>
+<pre># or run from source
+git clone https://github.com/savanpatel5102006-spec/AOC4-Workbench.git
+cd AOC4-Workbench
+pip install -r requirements.txt
+python app/main.py</pre></div></section>
+
+<section id="contribute" class="rv"><h2><small>// open source</small>Use it. Modify it. Help build it.</h2>
+<p class="sub" style="margin:0">Licensed under <b>GNU AGPL-3.0</b>: free to use and change, share your changes under the same licence.</p>
+<div class="grid">
+<div class="card"><em>🐞</em><h3>Report</h3><p>Found a wrong reading? <a href="https://github.com/savanpatel5102006-spec/AOC4-Workbench/issues/new/choose">Open an issue</a> — with invented figures, never real client data.</p></div>
+<div class="card"><em>🧪</em><h3>Test</h3><p>Try unusual statement layouts and scans, and tell us where it struggled.</p></div>
+<div class="card"><em>🔧</em><h3>Build</h3><p>Fork, branch, test, pull request. See <a href="https://github.com/savanpatel5102006-spec/AOC4-Workbench/blob/main/CONTRIBUTING.md">CONTRIBUTING</a>.</p></div>
+<div class="card"><em>🗺️</em><h3>Roadmap</h3><p>Note-level fields · thousands/lakhs conversion · notes cross-check · AOC-2 · installer.</p></div></div>
+<div class="warn"><b>Drafting aid, not professional advice.</b> A qualified CA/auditor must review every form and run MCA's own validation before filing. No warranty.</div></section>
+
+<section id="author" class="rv"><h2><small>// author</small>Made by</h2>
+<div class="me"><div class="av">SP</div><div><h3 style="font-size:24px">Savan Kumar Patel</h3><p style="color:var(--mut)">Creator &amp; maintainer of AOC-4 Workbench</p><p><a href="mailto:savanpatel5102006@gmail.com">savanpatel5102006@gmail.com</a></p></div></div></section>
+</div>
+<footer>◢ AOC-4 WORKBENCH · © 2026 Savan Kumar Patel · AGPL-3.0 ◣</footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));</script>
+</body></html>

@@ -1,0 +1,20 @@
+name: Bug report
+description: Something went wrong or a number was read incorrectly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Do not attach real client data.** Describe layouts and use invented figures."
+  - type: textarea
+    id: what
+    attributes: {label: What happened?, description: What did you upload (file types) and click, and what did you expect?}
+    validations: {required: true}
+  - type: textarea
+    id: log
+    attributes: {label: What did the Activity box say?, description: Copy the red/amber lines.}
+  - type: input
+    id: version
+    attributes: {label: App version, placeholder: "1.2.2"}
+  - type: input
+    id: windows
+    attributes: {label: Windows version, placeholder: "Windows 11"}
