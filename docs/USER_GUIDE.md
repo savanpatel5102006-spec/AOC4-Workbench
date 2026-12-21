@@ -4,7 +4,7 @@ For people who do **not** program. Everything is done with buttons. See also the
 
 ## 1. Install (once per computer, ~5–10 minutes)
 
-1. Download the ZIP, right-click → **Extract All** to a simple folder such as `C:\AOC4_Workbench`. Do not run it from inside the ZIP.
+1. [Download the ZIP](https://github.com/savanpatel5102006-spec/AOC4-Workbench/archive/refs/heads/main.zip), right-click → **Extract All** to a simple folder such as `C:\AOC4_Workbench`. Do not run it from inside the ZIP.
 2. Double-click **`1 Setup (run once)`**. It needs the internet this one time. If the computer has no Python or Anaconda, Setup installs its own (about 25 MB, for your user only). If Windows says *"Windows protected your PC"*, click **More info → Run anyway**.
 3. Wait for **SETUP COMPLETE**.
 

@@ -41,11 +41,23 @@ flowchart LR
     E --> F[5 Download<br/>forms + reports + ZIP]
 ```
 
-## 🚀 Install (Windows 10 / 11)
+## 🚀 Download and use (Windows 10 / 11)
 
-1. Click **Code → Download ZIP** (or download the ZIP from [Releases](https://github.com/savanpatel5102006-spec/AOC4-Workbench/releases)) and **Extract All**.
-2. Double-click **`1 Setup (run once)`** — needs internet once. If you have no Python or Anaconda it installs its own, for your user only.
-3. Double-click **`2 Start AOC-4 Workbench`**.
+<div align="center">
+
+### [⬇ DOWNLOAD THE ZIP](https://github.com/savanpatel5102006-spec/AOC4-Workbench/archive/refs/heads/main.zip)
+
+*(or on this page: green **Code** button → **Download ZIP**)*
+
+</div>
+
+1. **Download** the ZIP above and save it anywhere, for example your Downloads folder.
+2. Right-click the ZIP → **Extract All**. Put the folder somewhere simple like `C:\AOC4_Workbench`. Do not run it from inside the ZIP.
+3. Double-click **`1 Setup (run once)`**. It needs the internet once, and takes about 5–10 minutes. If the computer has no Python or Anaconda, it installs its own for your user only. If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**.
+4. Wait for **SETUP COMPLETE**, then double-click **`2 Start AOC-4 Workbench`** — from now on this is all you need.
+5. Upload your files, then click **1 Process → 2 Review → 3 Validate → 4 Fill → 5 Download**.
+
+To update later: download the new ZIP and extract it over the old folder. Your `Jobs` folder is kept.
 
 Full walkthrough: [docs/USER_GUIDE.md](docs/USER_GUIDE.txt). Nothing leaves your computer.
 
