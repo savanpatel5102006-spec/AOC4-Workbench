@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install openpyxl==3.1.5
+      - name: Compile all source
+        run: python -m compileall -q app
+      - name: Statement reader tests
+        run: python tests/test_layouts.py | tee out.txt && ! grep -q FAIL out.txt

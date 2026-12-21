@@ -1,0 +1,13 @@
+[project]
+name = "aoc4-workbench"
+version = "1.2.2"
+description = "Prepares MCA AOC-4, e-Auditor and e-Director workbooks for human review. Never submits to MCA."
+readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "Savan Kumar Patel", email = "savanpatel5102006@gmail.com" }]
+requires-python = ">=3.11,<3.14"
+keywords = ["MCA", "AOC-4", "e-Auditor", "e-Director", "India", "company law", "OCR"]
+[project.urls]
+Homepage = "https://savanpatel5102006-spec.github.io/AOC4-Workbench/"
+Source = "https://github.com/savanpatel5102006-spec/AOC4-Workbench"
+Issues = "https://github.com/savanpatel5102006-spec/AOC4-Workbench/issues"

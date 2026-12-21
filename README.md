@@ -6,6 +6,7 @@
 
 ![version](https://img.shields.io/badge/version-1.2.2-00E5FF?style=for-the-badge&labelColor=0B1020)
 ![platform](https://img.shields.io/badge/platform-Windows-7C4DFF?style=for-the-badge&labelColor=0B1020)
+[![CI](https://github.com/savanpatel5102006-spec/AOC4-Workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/savanpatel5102006-spec/AOC4-Workbench/actions)
 ![licence](https://img.shields.io/badge/licence-AGPL--3.0-FF2E88?style=for-the-badge&labelColor=0B1020)
 ![status](https://img.shields.io/badge/status-beta-FFD479?style=for-the-badge&labelColor=0B1020)
 
@@ -46,7 +47,7 @@ flowchart LR
 2. Double-click **`1 Setup (run once)`** — needs internet once. If you have no Python or Anaconda it installs its own, for your user only.
 3. Double-click **`2 Start AOC-4 Workbench`**.
 
-Full walkthrough: [docs/USER_GUIDE.txt](docs/USER_GUIDE.txt). Nothing leaves your computer.
+Full walkthrough: [docs/USER_GUIDE.md](docs/USER_GUIDE.txt). Nothing leaves your computer.
 
 ## 📋 Best results — input rules (full [SOP](SOP.md))
 
@@ -83,7 +84,7 @@ This is open source under the **GNU AGPL-3.0** ([why AGPL](#-licence)). You may 
 - 🐞 **Report a problem** — [open an issue](https://github.com/savanpatel5102006-spec/AOC4-Workbench/issues/new/choose). Describe what you uploaded *(never attach real client data — see below)* and what the Activity box said.
 - 🧪 **Test on real layouts** — different companies lay out statements differently. Tell us where the reader got confused (with anonymised figures).
 - 💡 **Suggest a feature** — see the roadmap below and vote with 👍.
-- 🔧 **Send code** — fork → branch → change → run the tests → pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- 🔧 **Send code** — fork → branch → change → run the tests → pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 - 📖 **Improve the docs** — plain-language guides help non-programmers most.
 
 ```bash
@@ -118,6 +119,9 @@ python app/main.py                  # run from source (after: pip install -r req
 | `app/filler.py` | Safe XML-level template filler + verifier |
 | `app/reader.py`, `app/ocrworker.py` | PDF/Word/Excel/image reading, OCR in a helper process |
 | `app/spelling.py` | OCR-mistake suggestions |
+| `tests/` | Synthetic-data tests (no client data) |
+| `docs/` | User guide and the project web page |
+| `SOP.md` | Standard operating procedure |
 
 ## ⚖️ Licence
 
