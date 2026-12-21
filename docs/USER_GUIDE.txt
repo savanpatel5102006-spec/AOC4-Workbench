@@ -12,6 +12,11 @@ SETTING UP (once per computer, about 5 minutes)
 USING IT (every client)
   Double-click  "2 Start AOC-4 Workbench".  Then:
 
+  BEST INPUT FILES (read this first - see SOP.md for the full procedure)
+          Financials: the Excel file, or a PDF exported from that Excel. Not a scan of paper.
+          Auditor's report and Board's report: the Word file, or a PDF exported from Word. Not a scan.
+          MCA master data: ALWAYS upload it.
+
   UPLOAD    Put each file in its box:
               MCA forms         the Excel templates downloaded from MCA
               Client financials Excel financials in rupees (best), plus the signed PDF

@@ -48,6 +48,32 @@ flowchart LR
 
 Full walkthrough: [docs/USER_GUIDE.txt](docs/USER_GUIDE.txt). Nothing leaves your computer.
 
+## 📋 Best results — input rules (full [SOP](SOP.md))
+
+- **Financials:** use the **Excel file or a PDF exported from it** — never a scan of paper.
+- **Auditor's and Board's reports:** use the **Word file** (or PDF exported from Word) — never a scan of paper.
+- **Always upload the MCA master data**, for every company.
+- Amounts in **rupees**. Brackets mean minus: (2,13,541) → -213541.
+- Scans work as a last resort, but every OCR line is flagged for you to check.
+
+## 🧪 What the beta can do today
+
+| Function | Status |
+|---|---|
+| Upload many files per box, remove any, **New company** reset | ✅ |
+| Read Excel / digital PDF / Word | ✅ |
+| OCR for scans (separate helper, time estimate, size limits) | ✅ |
+| Read balance sheet & P&L from any layout; bracket negatives; balance proof | ✅ |
+| Nil / missing lines → 0 with remark "0 fy current nt bs" / "0 py nt bs" | ✅ |
+| Fill AOC-4 main statement rows, e-Auditor and e-Director text boxes | ✅ |
+| Template version check before writing; verify filled workbook cell by cell | ✅ |
+| Cross-checks (arithmetic, TB, opening/closing, comparatives, report vs form, master data) | ✅ |
+| Review / OCR corrections / Issues & approvals, DRAFT_ blocking | ✅ |
+| 5 reports + ZIP download | ✅ |
+| Notes-level AOC-4 fields (break-ups, gross block, share capital IV, FEMA) | 🚧 planned |
+| Thousands / lakhs conversion, AOC-2, installer | 🚧 planned |
+| Tested on Windows by many users | ❌ not yet — **beta** |
+
 ## 🤝 Use it, modify it, help build it
 
 This is open source under the **GNU AGPL-3.0** ([why AGPL](#-licence)). You may use it for free, study the code, change it, and share your changes under the same licence.
