@@ -49,6 +49,15 @@ flowchart LR
 
 Full walkthrough: [docs/USER_GUIDE.md](docs/USER_GUIDE.txt). Nothing leaves your computer.
 
+## 🧪 Public beta — terms in plain words
+
+- **Free to use** under the AGPL-3.0, for testing and real use at your own responsibility.
+- **Beta:** it can be wrong. Start with dummy or anonymised data, compare every result with your source documents, and only then use it on real files.
+- **No warranty, no liability** — see [DISCLAIMER.md](DISCLAIMER.md) and the [LICENSE](LICENSE).
+- **Your data stays on your computer.** The app collects and sends nothing. The `Jobs` folder holds client data, so protect it.
+- **Found a problem?** [Open an issue](https://github.com/savanpatel5102006-spec/AOC4-Workbench/issues/new/choose) — never attach real client data.
+- **Contributing:** by sending code you agree it is licensed under AGPL-3.0 (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
 ## 📋 Best results — input rules (full [SOP](SOP.md))
 
 - **Financials:** use the **Excel file or a PDF exported from it** — never a scan of paper.

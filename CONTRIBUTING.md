@@ -21,7 +21,7 @@ git checkout -b my-change
 pip install -r requirements.txt
 python tests/test_layouts.py && python tests/test_ocr_safety.py
 ```
-Add a test for what you change (synthetic data only), keep changes small, and open a pull request describing *what* and *why*. By contributing you agree your work is licensed under AGPL-3.0.
+Add a test for what you change (synthetic data only), keep changes small, and open a pull request describing *what* and *why*. By contributing you agree your work is licensed under AGPL-3.0-or-later, and that the maintainer may relicense the project (for example if the PDF library changes) with your contributions included.
 
 ## Good first contributions
 Synthetic test workbooks with unusual statement layouts · wording improvements in messages · translations · user-guide screenshots.
