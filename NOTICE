@@ -1,8 +1,20 @@
 AOC-4 Workbench
 Copyright (C) 2026 Savan Kumar Patel <savanpatel5102006@gmail.com>
-Licensed under the GNU Affero General Public License v3.0 (see LICENSE).
+Licensed under the GNU Affero General Public License v3.0 or later (see LICENSE).
 
-Third-party components (installed by Setup, not included in this repository):
-  PyMuPDF (AGPL-3.0 / commercial), RapidOCR (Apache-2.0), onnxruntime (MIT), openpyxl (MIT),
-  python-docx (MIT), Pillow (HPND), pyspellchecker (MIT).
-Each keeps its own licence. MCA form templates are the property of MCA and are not distributed here.
+Third-party components. They are NOT included in this repository; Setup downloads them from PyPI
+onto the user's own computer. Each keeps its own licence (checked from the installed package metadata, Dec 2026):
+
+  PyMuPDF 2.2          AGPL-3.0 or Artifex commercial licence   (the reason this project is AGPL-3.0)
+  RapidOCR 3.10        Apache-2.0  (bundled PP-OCR models are distributed under Apache-2.0 by the PaddleOCR project)
+  onnxruntime 1.32     MIT
+  openpyxl 3.1         MIT          (et-xmlfile: MIT)
+  python-docx 1.2      MIT          (lxml: BSD-3-Clause)
+  Pillow 13            MIT-CMU
+  pyspellchecker 0.9   MIT
+  numpy, shapely, pyclipper, PyYAML, OmegaConf, tqdm, requests, protobuf, flatbuffers, colorlog, six,
+  packaging, typing_extensions: permissive licences (BSD / MIT / Apache-2.0 / MPL-2.0 / PSF-2.0)
+
+If Setup finds no Python on a computer it downloads the official installer from python.org (PSF licence).
+MCA forms and templates belong to the Ministry of Corporate Affairs and are not distributed here.
+This project is not affiliated with or endorsed by MCA or the Government of India.
